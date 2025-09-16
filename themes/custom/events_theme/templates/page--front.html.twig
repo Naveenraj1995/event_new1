@@ -1,0 +1,14 @@
+<div class="hero">
+  <h1 class="hero-title">Welcome to Our Events</h1>
+  <p class="hero-subtitle">Discover upcoming events and activities</p>
+  <a href="/events" class="cta-button">Explore Events</a>
+</div>
+
+<div class="featured-events">
+  <h2>Featured Events</h2>
+  {{ drupal_view('events', 'block_1') }} {# Featured 3 events block #}
+</div>
+
+<div class="search-bar">
+  {{ drupal_view('events', 'page_1') }} {# Exposed filter search #}
+</div>

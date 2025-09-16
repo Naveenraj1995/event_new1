@@ -1,0 +1,200 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #F7FBFF;
+  color: #1A202C;
+}
+
+.hero {
+  background: #2B6CB0;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.cta-button {
+  background: #F6AD55;
+  color: #1A202C;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.featured-events {
+  padding: 40px 20px;
+}
+
+.event-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform .2s;
+  height: 100%; /* Ensure cards have consistent height */
+  display: flex;
+  flex-direction: column;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+.event-image {
+  position: relative;
+  width: 100%;
+  height: 200px; /* Fixed height for consistency */
+  overflow: hidden;
+}
+
+.event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* This prevents stretching and maintains aspect ratio */
+  object-position: center; /* Centers the image within the container */
+}
+
+.event-date {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #2B6CB0;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 2;
+}
+
+.event-content {
+  padding: 15px;
+  flex-grow: 1; /* This makes the content area expand to fill available space */
+  display: flex;
+  flex-direction: column;
+}
+
+.event-title {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.event-category {
+  background: #F6AD55;
+  color: #1A202C;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-right: 8px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.event-location {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #2B6CB0;
+}
+
+.event-summary {
+  color: #4A5568;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-top: auto; /* Pushes summary to bottom if needed */
+}
+
+/* Responsive Grid Implementation */
+.views-view-grid.horizontal.cols-3.clearfix {
+  display: grid !important;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mobile: 1 column (≤640px) */
+@media (max-width: 640px) {
+  .views-view-grid.horizontal.cols-3.clearfix {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .featured-events {
+    padding: 20px 15px;
+  }
+  
+  .event-image {
+    height: 200px;
+  }
+  
+  .event-card {
+    margin-bottom: 20px;
+  }
+}
+
+/* Tablet: 2 columns (641px to 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .views-view-grid.horizontal.cols-3.clearfix {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .event-image {
+    height: 180px;
+  }
+}
+
+/* Desktop: 3 columns (≥1025px) */
+@media (min-width: 1025px) {
+  .views-view-grid.horizontal.cols-3.clearfix {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  
+  .featured-events {
+    max-width: 1200px;
+    margin: 0 auto; /* Center the container */
+  }
+  
+  .event-image {
+    height: 200px;
+  }
+}
+
+/* Remove default Views styling that interferes */
+.views-view-grid .views-col {
+  width: auto !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.views-row {
+  margin: 0 !important;
+  width: 100% !important;
+  display: contents; /* This removes the row wrapper from the grid flow */
+}
+
+.views-view-grid {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Additional fixes for common issues */
+.views-view-grid .views-col .views-field {
+  margin: 0;
+}
+
+/* Force override any conflicting styles */
+.views-view-grid.horizontal.cols-3.clearfix .views-col {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: none !important;
+}
+
+/* Ensure the parent container allows full width */
+.featured-events .view-content {
+  width: 100%;
+  overflow: visible;
+}
+
+/* Ensure images load properly */
+img[loading="lazy"] {
+  min-height: 200px; /* Prevents layout shift while loading */
+  background: #f0f0f0; /* Light background while loading */
+}

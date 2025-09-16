@@ -1,0 +1,9 @@
+name: Events Theme
+type: theme
+description: 'Custom theme for events site.'
+package: Custom
+core_version_requirement: ^10 || ^11
+base theme: stable9
+
+libraries:
+  - events_theme/global-styling
